@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muscy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27><path fill=%27%238b6cff%27 d=%27M2 8h3v6H2zM6.5 2h3v12h-3zM11 6h3v8h-3z%27/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo" id="logo"><i></i><i></i><i></i></div>
+      <h1>muscy</h1>
+      <button id="open" hidden>Open song</button>
+    </header>
+    <input type="file" id="file" accept="audio/*,video/*" hidden>
+
+    <button class="drop" id="drop">
+      <span class="plus">+</span>
+      <strong id="drop-title">Drop a song here</strong>
+      <small>or tap to browse · audio or video files</small>
+    </button>
+
+    <div id="editor" hidden>
+      <section class="card">
+        <h2 id="name"></h2>
+        <small id="lengths"></small>
+        <canvas id="wave" tabindex="0" role="slider" aria-label="Song position"></canvas>
+        <div class="transport">
+          <button id="play" aria-label="Play"></button>
+          <span id="time">0:00</span>
+          <canvas id="spectrum"></canvas>
+        </div>
+      </section>
+
+      <div class="presets" id="presets"></div>
+
+      <section class="card">
+        <label>Speed <output></output><input type="range" id="speed" min="-2" max="2" step="0.001" value="0"></label>
+        <label class="switch"><input type="checkbox" id="follow" checked><span></span>Change pitch with speed <output id="pitch"></output></label>
+        <label>Bass boost <output></output><input type="range" id="bass" min="0" max="40" step="0.5" value="0"></label>
+        <label>Bass range (up to) <output></output><input type="range" id="hz" min="40" max="400" step="5" value="100"></label>
+        <label>Distortion <output></output><input type="range" id="drive" min="0" max="30" step="0.5" value="0"></label>
+      </section>
+
+      <div class="export">
+        <button id="mp3" class="main">Export MP3</button>
+        <button id="wav">WAV</button>
+      </div>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
